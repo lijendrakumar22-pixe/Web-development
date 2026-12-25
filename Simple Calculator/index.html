@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+</head>
+<body>
+
+    <h1>Simple Calculator</h1>
+    <hr>
+
+    <label for="num1">Enter First Number</label>
+    <input type="number" id="num1" step="any">
+    <br><br>
+
+    <label for="num2">Enter Second Number</label>
+    <input type="number" id="num2" step="any">
+    <br><br>
+
+    <button id="add">Addition (+)</button>
+    <button id="subtract">Subtraction (-)</button>
+    <button id="multiply">Multiplication (*)</button>
+    <button id="divide">Division (/)</button>
+
+    <h2 id="result">Result</h2>
+
+    <script>
+        function calculate(operation) {
+            const a = document.getElementById("num1").valueAsNumber;
+            const b = document.getElementById("num2").valueAsNumber;
+            const output = document.getElementById("result");
+
+            if (!Number.isFinite(a) || !Number.isFinite(b)) {
+                output.textContent = "Please enter two valid numbers.";
+                return;
+            }
+
+            output.textContent = "Result = " + operation(a, b);
+        }
+
+        function addition(a, b) {
+            return a + b;
+        }
+
+        function subtraction(a, b) {
+            return a - b;
+        }
+
+        function multiplication(a, b) {
+            return a * b;
+        }
+
+        function division(a, b) {
+            if (b === 0) {
+                return "Cannot divide by zero.";
+            }
+            return a / b;
+        }
+
+        document.getElementById("add")
+            .addEventListener("click", function () {
+                calculate(addition);
+            });
+
+        document.getElementById("subtract")
+            .addEventListener("click", function () {
+                calculate(subtraction);
+            });
+
+        document.getElementById("multiply")
+            .addEventListener("click", function () {
+                calculate(multiplication);
+            });
+
+        document.getElementById("divide")
+            .addEventListener("click", function () {
+                calculate(division);
+            });
+    </script>
+
+</body>
+</html>

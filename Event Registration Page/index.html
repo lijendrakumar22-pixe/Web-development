@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Registration</title>
+</head>
+<body>
+
+    <h1>College Tech Fest Registration</h1>
+
+    <p>Welcome to our annual College Tech Fest!
+       Participate in coding, quizzes and technical competitions.</p>
+
+    <hr>
+
+    <h2>Registration Form</h2>
+
+    <form method="post">
+
+        <label for="name">Participant Name:</label><br>
+        <input type="text" id="name" name="name" required>
+        <br><br>
+
+        <label for="email">Email Address:</label><br>
+        <input type="email" id="email" name="email" required>
+        <br><br>
+
+        <label for="phone">Phone Number:</label><br>
+        <input type="tel" id="phone" name="phone" required>
+        <br><br>
+
+        <label for="dob">Date of Birth:</label><br>
+        <input type="date" id="dob" name="dob" required>
+        <br><br>
+
+        <label for="category">Event Category:</label><br>
+        <select id="category" name="category" required>
+            <option value="">Select an Event</option>
+            <option value="coding">Coding</option>
+            <option value="quiz">Technical Quiz</option>
+            <option value="design">Web Designing</option>
+        </select>
+        <br><br>
+
+        <input type="checkbox" id="terms" name="terms" required>
+        <label for="terms">I accept the terms and conditions.</label>
+        <br><br>
+
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+
+    </form>
+
+</body>
+</html>
